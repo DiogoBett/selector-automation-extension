@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Selector Automation Extension",
+  "version": "2.0.0",
+  "description": "Simplifies the process of creating selectors and locators for Cypress and Playwright tests.",
+  "permissions": [
+    "scripting",
+    "clipboardWrite",
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Selector Automation Extension - Cypress",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/cy_insp1.png",
+      "48": "icons/cy_insp2.png",
+      "128": "icons/cy_insp3.png"
+    }
+  }
+}
