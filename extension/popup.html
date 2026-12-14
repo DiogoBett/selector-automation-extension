@@ -1,25 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-framework="cypress">
 
 <head>
-    <title>Cypress Selector Generator</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <title>Selector Automation Extension</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <h1>Cypress Selector Generator</h1>
-    <p>Click on an element after clicking the "Select an Element" button to generate a Cypress selector.</p>
-    <button id="simple-selector">Select an Element</button>
+  <header class="popup-header">
+    <h1>Selector Automation Extension</h1>
+    <span id="framework-wordmark" class="wordmark">Cypress</span>
+  </header>
 
-    <hr />
+  <div id="framework-toggle" class="segmented-toggle" role="radiogroup" aria-label="Test framework">
+    <button
+      type="button"
+      id="toggle-cypress"
+      class="toggle-option"
+      role="radio"
+      aria-checked="true"
+      data-value="cypress"
+      tabindex="0"
+    >Cypress</button>
+    <button
+      type="button"
+      id="toggle-playwright"
+      class="toggle-option"
+      role="radio"
+      aria-checked="false"
+      data-value="playwright"
+      tabindex="-1"
+    >Playwright</button>
+  </div>
 
-    <p>Select, copy and paste the entire element here using the DevTools (F12) to generate a Cypress selector.</p>
-    <textarea id="element-html" placeholder="Paste Element Here"></textarea>
-    <button id="get-selector">Generate Selector</button>
-    <p id="selector-output"></p>
+  <div id="playwright-settings" class="settings-row" hidden>
+    <label for="test-id-attr">Test ID attribute</label>
+    <input id="test-id-attr" type="text" value="data-testid" placeholder="data-testid" />
+  </div>
 
-    <small>Copyright (c) 2025 Diogo Bettencourt</small>
-    <script src="popup.js"></script>
+  <p class="section-desc">Click on an element after clicking "Select an Element" to generate a selector.</p>
+  <button type="button" id="simple-selector" class="primary-btn">Select an Element</button>
+
+  <hr />
+
+  <p class="section-desc">Paste an element's HTML from DevTools (F12) to generate a selector.</p>
+  <textarea id="element-html" placeholder="Paste Element Here"></textarea>
+  <button type="button" id="get-selector" class="primary-btn">Generate Selector</button>
+  <p id="selector-output"></p>
+  <p id="uniqueness-note" class="note" hidden></p>
+
+  <small class="copyright">Copyright (c) 2025 Diogo Bettencourt</small>
+
+  <script src="browser-api.js"></script>
+  <script src="themes.js"></script>
+  <script src="selector-engine.js"></script>
+  <script src="popup.js"></script>
 </body>
 
 </html>
