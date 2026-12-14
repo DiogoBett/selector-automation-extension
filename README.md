@@ -4,11 +4,8 @@ A cross-browser (Chrome & Firefox, Manifest V3) extension that generates test se
 
 ## Features
 
-- **Framework Toggle**: Switch between **Cypress** and **Playwright** in the popup. Your choice persists in `storage.local`.
-- **Framework-Branded Theming**: The popup, plain-text wordmark, on-page toast, toolbar icon, and toolbar tooltip adapt to the active framework's branding.
+- **Framework Toggle**: Switch between **Cypress** and **Playwright** in the popup. Your choice persists in `storage.local`;
 - **Click-to-Pick Mode**: Click **Select an Element**, then click any element on the active page to copy its selector/locator and see uniqueness feedback.
-- **Pasted-HTML Mode**: Paste an element's HTML from DevTools (`F12`) and click **Generate Selector**. Switching frameworks regenerates the output immediately.
-- **Configurable Playwright Test ID Attribute**: Customize the `testIdAttribute` (defaults to `data-testid`) when Playwright is selected.
 
 ## Strategy Priority
 
@@ -58,23 +55,6 @@ If multiple matches exist on the page, a warning suggests `.nth(n)` or `.first()
 3. Click **Load Temporary Add-on** and select `dist/firefox/manifest.json`.
 
 > **Note:** Temporary add-ons in Firefox are removed when Firefox restarts.
-
-## Screenshots
-
-| Browser | Cypress Theme | Playwright Theme |
-| --- | --- | --- |
-| Chrome | _Placeholder: Chrome Cypress popup screenshot_ | _Placeholder: Chrome Playwright popup screenshot_ |
-| Firefox | _Placeholder: Firefox Cypress popup screenshot_ | _Placeholder: Firefox Playwright popup screenshot_ |
-
-## Known Limitations
-
-- **Accessible Name & Role Approximation**: Role and accessible name resolution is a lightweight, dependency-free approximation of the WAI-ARIA `accname` specification rather than a full implementation.
-- **Toolbar Icon Reset**: The dynamic toolbar icon state set via `action.setIcon` may reset to the static default icon after a browser restart until the popup is opened once (in both Chrome and Firefox).
-- **Pasted-HTML Uniqueness**: Pasted-HTML mode operates on an isolated snippet and cannot check uniqueness against the full page.
-
-## Disclaimer
-
-Selector Automation Extension is an independent project and is not affiliated with or endorsed by Cypress.io, Microsoft, Google, or Mozilla.
 
 ## References
 

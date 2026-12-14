@@ -9,7 +9,17 @@
 
 <body>
   <header class="popup-header">
-    <h1>Selector Automation Extension</h1>
+    <div class="brand-row">
+      <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2" />
+        <line x1="12" y1="2" x2="12" y2="6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="12" y1="17.5" x2="12" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="2" y1="12" x2="6.5" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="17.5" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+      </svg>
+      <h1>Selector Automation Extension</h1>
+    </div>
     <span id="framework-wordmark" class="wordmark">Cypress</span>
   </header>
 
@@ -39,16 +49,18 @@
     <input id="test-id-attr" type="text" value="data-testid" placeholder="data-testid" />
   </div>
 
-  <p class="section-desc">Click on an element after clicking "Select an Element" to generate a selector.</p>
-  <button type="button" id="simple-selector" class="primary-btn">Select an Element</button>
+  <section class="card">
+    <p class="section-desc">Click on an element after clicking "Select an Element" to generate a selector.</p>
+    <button type="button" id="simple-selector" class="primary-btn">Select an Element</button>
+  </section>
 
-  <hr />
-
-  <p class="section-desc">Paste an element's HTML from DevTools (F12) to generate a selector.</p>
-  <textarea id="element-html" placeholder="Paste Element Here"></textarea>
-  <button type="button" id="get-selector" class="primary-btn">Generate Selector</button>
-  <p id="selector-output"></p>
-  <p id="uniqueness-note" class="note" hidden></p>
+  <section class="card">
+    <p class="section-desc">Paste an element's HTML from DevTools (F12) to generate a selector.</p>
+    <textarea id="element-html" placeholder="Paste Element Here"></textarea>
+    <button type="button" id="get-selector" class="primary-btn">Generate Selector</button>
+    <p id="selector-output"></p>
+    <p id="uniqueness-note" class="note" hidden></p>
+  </section>
 
   <small class="copyright">Copyright (c) 2025 Diogo Bettencourt</small>
 

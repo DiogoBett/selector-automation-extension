@@ -35,32 +35,52 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   margin: 0;
   padding: 14px;
-  width: 280px;
+  width: 310px;
   background-color: var(--bg);
   color: var(--text);
   transition: background-color 180ms ease, color 180ms ease;
 }
 
 .popup-header {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 12px;
 }
 
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: color 180ms ease;
+}
+
 h1 {
-  font-size: 15px;
-  font-weight: 600;
-  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
   color: var(--text);
+  letter-spacing: -0.01em;
 }
 
 .wordmark {
   display: inline-block;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  transition: color 180ms ease;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
 .segmented-toggle {
@@ -121,9 +141,18 @@ h1 {
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
 .section-desc {
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 12.5px;
+  line-height: 1.45;
   margin: 0 0 10px 0;
   color: var(--text-muted);
 }
@@ -137,7 +166,7 @@ h1 {
   font-weight: 700;
   cursor: pointer;
   border-radius: 6px;
-  margin-bottom: 10px;
+  margin: 0;
   display: block;
   width: 100%;
   text-align: center;
@@ -150,30 +179,35 @@ h1 {
 
 textarea {
   width: 100%;
-  height: 80px;
+  height: 76px;
   margin-bottom: 10px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
   padding: 9px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background-color: var(--surface);
+  background-color: var(--bg);
   color: var(--text);
   resize: vertical;
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
-hr {
-  margin: 14px 0;
-  border: 0;
-  border-top: 1px solid var(--border);
-}
-
 p#selector-output {
-  margin: 8px 0 4px 0;
-  font-size: 13px;
+  margin: 10px 0 4px 0;
+  font-size: 12.5px;
   color: var(--text);
   word-break: break-word;
+}
+
+p#selector-output:empty {
+  display: none;
+}
+
+p#selector-output:not(:empty) {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
 }
 
 p#selector-output .output-label {
@@ -189,8 +223,8 @@ p#selector-output code {
 }
 
 .note {
-  margin: 4px 0 8px 0;
-  font-size: 12px;
+  margin: 6px 0 0 0;
+  font-size: 11.5px;
   color: var(--text-muted);
 }
 
@@ -200,7 +234,7 @@ p#selector-output code {
 
 .copyright {
   display: block;
-  margin-top: 10px;
+  margin-top: 6px;
   font-size: 11px;
   color: var(--text-muted);
   text-align: center;

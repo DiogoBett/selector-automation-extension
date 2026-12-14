@@ -7,8 +7,12 @@
   const DEFAULT_TEST_ID = "data-testid";
   const ICON_SIZES = [16, 32, 48, 128];
 
-  function drawCrosshairIcon(accentColor) {
+  function drawCrosshairIcon(theme) {
     if (typeof document === "undefined") return null;
+    const accentColor = typeof theme === "string" ? theme : theme.accent;
+    const bgColor = typeof theme === "string" ? "#1B1E2E" : theme.bg;
+    const borderColor = typeof theme === "string" ? "#6E789C" : theme.border;
+
     const imageData = {};
     for (const size of ICON_SIZES) {
       const canvas = document.createElement("canvas");
@@ -17,22 +21,36 @@
       const ctx = typeof canvas.getContext === "function" ? canvas.getContext("2d") : null;
       if (!ctx) return null;
 
+      const pad = Math.max(1, size * 0.06);
+      const badgeSize = size - pad * 2;
+      const cornerRadius = size * 0.22;
       const center = size / 2;
-      const radius = size * 0.34;
-      const strokeWidth = Math.max(1.5, size * 0.1);
+      const ringRadius = size * 0.25;
+      const strokeWidth = Math.max(1.4, size * 0.09);
 
       ctx.clearRect(0, 0, size, size);
+
+      // Rounded badge background for contrast on both light and dark browser toolbars.
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, badgeSize, badgeSize, cornerRadius);
+      ctx.fillStyle = bgColor;
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, size * 0.05);
+      ctx.strokeStyle = borderColor;
+      ctx.stroke();
+
+      // Target crosshair glyph in theme accent.
       ctx.strokeStyle = accentColor;
       ctx.fillStyle = accentColor;
       ctx.lineWidth = strokeWidth;
       ctx.lineCap = "round";
 
       ctx.beginPath();
-      ctx.arc(center, center, radius, 0, Math.PI * 2);
+      ctx.arc(center, center, ringRadius, 0, Math.PI * 2);
       ctx.stroke();
 
-      const tickInner = radius * 0.6;
-      const tickOuter = size * 0.47;
+      const tickInner = ringRadius * 0.58;
+      const tickOuter = size * 0.37;
       const dirs = [
         [0, -1],
         [1, 0],
@@ -47,7 +65,7 @@
       }
 
       ctx.beginPath();
-      ctx.arc(center, center, Math.max(1.2, size * 0.08), 0, Math.PI * 2);
+      ctx.arc(center, center, Math.max(1.1, size * 0.075), 0, Math.PI * 2);
       ctx.fill();
 
       imageData[size] = ctx.getImageData(0, 0, size, size);
@@ -62,7 +80,7 @@
     } catch {
       // Ignore in test environments without browser action API.
     }
-    const iconData = drawCrosshairIcon(theme.accent);
+    const iconData = drawCrosshairIcon(theme);
     if (iconData) {
       try {
         await api.setActionIcon(iconData);
