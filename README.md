@@ -1,44 +1,85 @@
-# cypress-selector-extension
+# Selector Automation Extension
 
-This Chrome Extension simplifies the process of creating selectors for Cypress tests, making it easier to write reliable tests.
+A cross-browser (Chrome & Firefox, Manifest V3) extension that generates test selectors and locators for **Cypress** and **Playwright**.
 
-## ✨ Features
+## Features
 
-You are able to generate a Cypress selector using two ways:
+- **Framework Toggle**: Switch between **Cypress** and **Playwright** in the popup. Your choice persists in `storage.local`.
+- **Framework-Branded Theming**: The popup, plain-text wordmark, on-page toast, toolbar icon, and toolbar tooltip adapt to the active framework's branding.
+- **Click-to-Pick Mode**: Click **Select an Element**, then click any element on the active page to copy its selector/locator and see uniqueness feedback.
+- **Pasted-HTML Mode**: Paste an element's HTML from DevTools (`F12`) and click **Generate Selector**. Switching frameworks regenerates the output immediately.
+- **Configurable Playwright Test ID Attribute**: Customize the `testIdAttribute` (defaults to `data-testid`) when Playwright is selected.
 
-- Click the "Select an Element" button in the extension popup and then click the element directly from the page;
-- Pasting a complete element on the extension popup text field and click "Generate Selector".
+## Strategy Priority
 
-## 📥 Installation
+### Cypress
 
-1. Clone or download this repository;
-2. Open Chrome and navigate to `chrome://extensions/`;
-3. Enable "Developer mode" in the top-right corner;
-4. Click "Load unpacked" and select the 'extension' folder.
+| Priority | Strategy | Example |
+| --- | --- | --- |
+| 1 | `data-cy` attribute | `[data-cy="submit"]` |
+| 2 | `data-test` attribute | `[data-test="submit"]` |
+| 3 | `data-testid` attribute | `[data-testid="submit"]` |
+| 4 | `id` attribute | `#submit-btn` |
+| 5 | `name` attribute | `[name="email"]` |
+| 6 | `tag[type]` | `input[type="email"]` |
+| 7 | Class list | `.btn.primary` |
+| 8 | Text content | `cy.contains("Submit")` |
+| 9 | Tag name | `button` |
 
-## 🛠️ Usage
+In click-to-pick mode, the first **unique** match on the page is chosen. If none is unique, the first applicable strategy is returned with a `.eq(n)` suggestion.
 
-Method 1 (Simple, less accurate):
+### Playwright
 
-1. Click the extension's icon in the Chrome toolbar;
-2. Click the "Select an Element" button;
-3. Click the element you want to generate a selector for.
+| Priority | Strategy | Example |
+| --- | --- | --- |
+| 1 | `getByRole` (with accessible name) | `page.getByRole('button', { name: 'Submit' })` |
+| 2 | `getByLabel` | `page.getByLabel('Email')` |
+| 3 | `getByPlaceholder` | `page.getByPlaceholder('you@example.com')` |
+| 4 | `getByText` (non-interactive elements) | `page.getByText('Welcome back')` |
+| 5 | `getByAltText` | `page.getByAltText('Company Logo')` |
+| 6 | `getByTitle` | `page.getByTitle('Close dialog')` |
+| 7 | `getByTestId` (configurable attribute) | `page.getByTestId('submit-btn')` |
+| 8 | `page.locator()` (CSS/id fallback) | `page.locator('#submit-btn')` |
 
-Method 2 (Complex, very accurate):
+If multiple matches exist on the page, a warning suggests `.nth(n)` or `.first()`.
 
-1. Using the DevTools select the element you want to generate a selector for;
-   - Open DevTools using F12 and go to Elements section;
-   - Right click the element, click "Copy" and then click "Copy Element".
-2. Click the extension's icon in the Chrome toolbar;
-3. Paste the full element onto the extension's text field;
-4. Click "Generate Selector" button.
+## Installation
 
-Both of these methods will automatically copy the selector to your clipboard.
+### Chrome
 
-## 📚 References
+1. Run `npm install` and `npm run build:chrome`.
+2. Open `chrome://extensions/` and enable **Developer mode**.
+3. Click **Load unpacked** and select `dist/chrome`.
 
-Cypress Documentation / Blog Posts:
+### Firefox
 
-- [Get Element](https://docs.cypress.io/api/commands/get)
-- [Best Practices](https://docs.cypress.io/app/core-concepts/best-practices)
-- [Understanding Selectors](https://www.cypress.io/blog/understanding-selectors-in-testing)
+1. Run `npm install` and `npm run build:firefox`.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on** and select `dist/firefox/manifest.json`.
+
+> **Note:** Temporary add-ons in Firefox are removed when Firefox restarts.
+
+## Screenshots
+
+| Browser | Cypress Theme | Playwright Theme |
+| --- | --- | --- |
+| Chrome | _Placeholder: Chrome Cypress popup screenshot_ | _Placeholder: Chrome Playwright popup screenshot_ |
+| Firefox | _Placeholder: Firefox Cypress popup screenshot_ | _Placeholder: Firefox Playwright popup screenshot_ |
+
+## Known Limitations
+
+- **Accessible Name & Role Approximation**: Role and accessible name resolution is a lightweight, dependency-free approximation of the WAI-ARIA `accname` specification rather than a full implementation.
+- **Toolbar Icon Reset**: The dynamic toolbar icon state set via `action.setIcon` may reset to the static default icon after a browser restart until the popup is opened once (in both Chrome and Firefox).
+- **Pasted-HTML Uniqueness**: Pasted-HTML mode operates on an isolated snippet and cannot check uniqueness against the full page.
+
+## Disclaimer
+
+Selector Automation Extension is an independent project and is not affiliated with or endorsed by Cypress.io, Microsoft, Google, or Mozilla.
+
+## References
+
+- [Cypress: get](https://docs.cypress.io/api/commands/get)
+- [Cypress: Best Practices](https://docs.cypress.io/app/core-concepts/best-practices)
+- [Cypress: Understanding Selectors](https://www.cypress.io/blog/understanding-selectors-in-testing)
+- [Playwright: Locators](https://playwright.dev/docs/locators)
+- [Playwright: Best Practices](https://playwright.dev/docs/best-practices)
