@@ -1,15 +1,15 @@
-# Selector Automation Extension
+## selector-automation-extension
 
-A cross-browser (Chrome & Firefox, Manifest V3) extension that generates test selectors and locators for **Cypress** and **Playwright**.
+A cross-browser (Chrome & Firefox, Manifest V3) extension that simplifies generating test selectors and locators for **Cypress** and **Playwright**.
 
-## Features
+### Features
 
-- **Framework Toggle**: Switch between **Cypress** and **Playwright** in the popup. Your choice persists in `storage.local`;
-- **Click-to-Pick Mode**: Click **Select an Element**, then click any element on the active page to copy its selector/locator and see uniqueness feedback.
+- **Framework Toggle** — Switch between **Cypress** and **Playwright** in the popup, with your choice persisted in `storage.local`;
+- **Click-to-Pick Mode** — Click **Select an Element**, then click any element on the active page to copy its selector/locator and see uniqueness feedback.
 
-## Strategy Priority
+### Strategy Priority
 
-### Cypress
+#### Cypress
 
 | Priority | Strategy | Example |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ A cross-browser (Chrome & Firefox, Manifest V3) extension that generates test se
 
 In click-to-pick mode, the first **unique** match on the page is chosen. If none is unique, the first applicable strategy is returned with a `.eq(n)` suggestion.
 
-### Playwright
+#### Playwright
 
 | Priority | Strategy | Example |
 | --- | --- | --- |
@@ -40,26 +40,26 @@ In click-to-pick mode, the first **unique** match on the page is chosen. If none
 
 If multiple matches exist on the page, a warning suggests `.nth(n)` or `.first()`.
 
-## Installation
+### Installation
 
-### Chrome
+#### Chrome
 
-1. Run `npm install` and `npm run build:chrome`.
-2. Open `chrome://extensions/` and enable **Developer mode**.
+1. Run `npm install` and `npm run build:chrome`;
+2. Open `chrome://extensions/` and enable **Developer mode**;
 3. Click **Load unpacked** and select `dist/chrome`.
 
-### Firefox
+#### Firefox
 
-1. Run `npm install` and `npm run build:firefox`.
-2. Open `about:debugging#/runtime/this-firefox`.
-3. Click **Load Temporary Add-on** and select `dist/firefox/manifest.json`.
+1. Run `npm install` and `npm run build:firefox`;
+2. Open `about:debugging#/runtime/this-firefox`;
+3. Click **Load Temporary Add-on** and select `dist/firefox/manifest.json` (temporary add-ons are removed when Firefox restarts).
 
-> **Note:** Temporary add-ons in Firefox are removed when Firefox restarts.
+### Documentation
 
-## References
-
-- [Cypress: get](https://docs.cypress.io/api/commands/get)
-- [Cypress: Best Practices](https://docs.cypress.io/app/core-concepts/best-practices)
-- [Cypress: Understanding Selectors](https://www.cypress.io/blog/understanding-selectors-in-testing)
-- [Playwright: Locators](https://playwright.dev/docs/locators)
-- [Playwright: Best Practices](https://playwright.dev/docs/best-practices)
+- Cypress:
+  - [Get Element](https://docs.cypress.io/api/commands/get);
+  - [Best Practices](https://docs.cypress.io/app/core-concepts/best-practices);
+  - [Understanding Selectors](https://www.cypress.io/blog/understanding-selectors-in-testing).
+- Playwright:
+  - [Locators](https://playwright.dev/docs/locators);
+  - [Best Practices](https://playwright.dev/docs/best-practices).
